@@ -86,3 +86,42 @@ Qt 5/6 (for GUI & networking)
 Crypto++ library installed
 
 CMake (for building)
+
+2. Clone the Repository
+git clone https://github.com/your-username/gurnoorsidhu-securechat.git
+cd gurnoorsidhu-securechat
+
+3. Build the Project
+mkdir build && cd build
+cmake ..
+make
+
+4. Configuration
+
+Example config.json:
+
+{
+  "local_ip": "127.0.0.1",
+  "local_port": 5000,
+  "peer_ip": "127.0.0.1",
+  "peer_port": 6000,
+  "private_key_path": "keys/local_private.pem",
+  "public_key_path": "keys/local_public.pem",
+  "peer_public_key_path": "keys/peer_public.pem",
+  "aes_key_size": 256,
+  "rsa_key_size": 2048
+}
+
+5. Run
+
+Start two instances (one for each config):
+
+./SecureChatApp --config ../config.json
+./SecureChatApp --config ../config2.json
+
+🔑 Generating RSA Keys (Example with OpenSSL)
+# Generate private key
+openssl genpkey -algorithm RSA -out local_private.pem -pkeyopt rsa_keygen_bits:2048
+
+# Extract public key
+openssl rsa -pubout -in local_private.pem -out local_public.pem

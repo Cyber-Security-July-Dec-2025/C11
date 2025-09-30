@@ -1,10 +1,10 @@
-Two-Party Secure Messaging App
+**Two-Party Secure Messaging App**
 
 A C++ desktop application that enables secure messaging between two systems over a network using AES (session key encryption) and RSA (public-private key pairs). The application is built with Qt (for GUI & networking) and Crypto++ (for cryptography).
 
 Each instance of the app runs independently on a system with its own private key and the peer’s public key. Messages are encrypted with a fresh AES session key for each transmission, and the session key itself is encrypted with the recipient’s RSA public key.
 
-🚀 Features
+🚀 **Features**
 
 End-to-End Security
 
@@ -38,7 +38,7 @@ RSA public/private key file paths
 
 Cryptographic parameters (e.g., key sizes)
 
-🛠 Tech Stack
+🛠 **Tech Stack**
 
 Language: C++
 
@@ -76,7 +76,7 @@ Uses session key to decrypt the message (AES).
 
 Displays the plaintext in the message window.
 
-⚡ Installation & Setup
+⚡ **Installation & Setup**
 1. Prerequisites
 
 C++17 or later
@@ -88,28 +88,43 @@ Crypto++ library installed
 CMake (for building)
 
 2. Clone the Repository
+   
 git clone https://github.com/your-username/gurnoorsidhu-securechat.git
+
 cd gurnoorsidhu-securechat
 
-3. Build the Project
+4. Build the Project
+   
 mkdir build && cd build
+
 cmake ..
+
 make
 
-4. Configuration
+6. Configuration
 
 Example config.json:
 
 {
+
   "local_ip": "127.0.0.1",
+  
   "local_port": 5000,
+  
   "peer_ip": "127.0.0.1",
+  
   "peer_port": 6000,
+  
   "private_key_path": "keys/local_private.pem",
+  
   "public_key_path": "keys/local_public.pem",
+  
   "peer_public_key_path": "keys/peer_public.pem",
+  
   "aes_key_size": 256,
+  
   "rsa_key_size": 2048
+  
 }
 
 5. Run
@@ -117,11 +132,5 @@ Example config.json:
 Start two instances (one for each config):
 
 ./SecureChatApp --config ../config.json
+
 ./SecureChatApp --config ../config2.json
-
-🔑 Generating RSA Keys (Example with OpenSSL)
-# Generate private key
-openssl genpkey -algorithm RSA -out local_private.pem -pkeyopt rsa_keygen_bits:2048
-
-# Extract public key
-openssl rsa -pubout -in local_private.pem -out local_public.pem
